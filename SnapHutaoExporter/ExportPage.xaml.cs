@@ -221,7 +221,9 @@ public partial class ExportPage : Page
             {
                 foreach (var item in abyss)
                 {
-                    item.Data = JsonSerializer.Deserialize<SpiralAbyssInfo>(item.InterData);
+                    var info = JsonSerializer.Deserialize<SpiralAbyssInfo>(item.InterData);
+                    info.Uid = item.Uid;
+                    item.Data = info;
                 }
                 File.WriteAllBytes(Path.Combine(outputFolder, $"SnapHutao_SpiralAbyss_{DateTime.Now:yyyyMMdd_HHmmss}.json"), JsonSerializer.SerializeToUtf8Bytes(abyss, jsonOptions));
             }
@@ -231,7 +233,16 @@ public partial class ExportPage : Page
             {
                 foreach (var item in combats)
                 {
-                    item.Data = JsonSerializer.Deserialize<ImaginariumTheaterInfo>(item.InterData);
+                    var info = JsonSerializer.Deserialize<ImaginariumTheaterInfo>(item.InterData);
+                    info.Uid = item.Uid;
+                    info.ScheduleId = info.Schedule.ScheduleId;
+                    info.StartTime = info.Schedule.StartDateTime;
+                    info.EndTime = info.Schedule.EndDateTime;
+                    info.DifficultyId = info.Stat.DifficultyId;
+                    info.MaxRoundId = info.Stat.MaxRoundId + info.Stat.TarotFinishedCnt;
+                    info.Heraldry = info.Stat.Heraldry;
+                    info.MedalNum = info.Stat.GetMedalRoundList.Count(x => x == 1);
+                    item.Data = info;
                 }
                 File.WriteAllBytes(Path.Combine(outputFolder, $"SnapHutao_RoleCombat_{DateTime.Now:yyyyMMdd_HHmmss}.json"), JsonSerializer.SerializeToUtf8Bytes(combats, jsonOptions));
             }
@@ -241,7 +252,14 @@ public partial class ExportPage : Page
             {
                 foreach (var item in challenges)
                 {
-                    item.Data = JsonSerializer.Deserialize<StygianOnslaughtInfo>(item.InterData);
+                    var info = JsonSerializer.Deserialize<StygianOnslaughtInfo>(item.InterData);
+                    info.Uid = item.Uid;
+                    info.ScheduleId = info.Schedule.ScheduleId;
+                    info.StartDateTime = info.Schedule.StartDateTime;
+                    info.EndDateTime = info.Schedule.EndDateTime;
+                    info.Difficulty = info.SinglePlayer.Best?.Difficulty ?? 0;
+                    info.Second = info.SinglePlayer.Best?.Seconds ?? 0;
+                    item.Data = info;
                 }
                 File.WriteAllBytes(Path.Combine(outputFolder, $"SnapHutao_HardChallenge_{DateTime.Now:yyyyMMdd_HHmmss}.json"), JsonSerializer.SerializeToUtf8Bytes(challenges, jsonOptions));
             }
