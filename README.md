@@ -1,6 +1,6 @@
 ### 胡桃工具箱（2022年4月18日 — 2025年11月18日）
 
-<img src="./SnapHutaoExporter/dian.jpg" width="1200" />
+<img src="./SnapHutaoExporter/dian.jpg" width="600" />
 
 ---
 
