@@ -1,0 +1,85 @@
+﻿<Page x:Class="SnapHutaoExporter.ExportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:SnapHutaoExporter"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="ExportPage"
+      d:DesignHeight="450"
+      d:DesignWidth="800"
+      Loaded="Page_Loaded"
+      mc:Ignorable="d">
+
+    <Grid>
+
+
+        <Button x:Name="Button_Back"
+                Margin="40,20,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Click="Button_Back_Click"
+                Content="返回" />
+
+
+        <StackPanel Margin="40,20,40,20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+            <TextBlock Foreground="#F3F3F3">
+                <Run Text="导出的抽卡数据文件格式符合" />
+                <Hyperlink x:Name="Hyperlink_UIGF" Click="Hyperlink_UIGF_Click">
+                    <Run Text="UIGF v4.1" />
+                </Hyperlink>
+                <Run Text="标准" />
+            </TextBlock>
+
+            <StackPanel Margin="0,40,0,0" Orientation="Horizontal">
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="#F3F3F3"
+                           Text="Snap Hutao 数据库文件：Userdata.db" />
+                <Button x:Name="Button_SelectFile"
+                        Margin="12,0,0,0"
+                        Click="Button_SelectFile_Click"
+                        Content="选择文件" />
+            </StackPanel>
+            <TextBlock x:Name="TextBlock_UserdataPath"
+                       Margin="0,12,0,0"
+                       Foreground="#F3F3F3"
+                       TextWrapping="Wrap" />
+
+            <Button x:Name="Button_SelectOutput"
+                    Margin="0,40,0,0"
+                    Click="Button_SelectOutput_Click"
+                    Content="选择导出文件夹" />
+            <TextBlock x:Name="TextBlock_OutputFolder"
+                       Margin="0,12,0,0"
+                       Foreground="#F3F3F3"
+                       TextWrapping="Wrap" />
+
+
+            <StackPanel Margin="0,40,0,0" Orientation="Horizontal">
+                <Button x:Name="Button_StartExport"
+                        Click="Button_StartExport_Click"
+                        Content="开始导出"
+                        IsEnabled="False" />
+                <ui:ProgressRing x:Name="ProgressRing_ExportData"
+                                 Width="24"
+                                 Height="24"
+                                 Margin="16,0,0,0"
+                                 IsIndeterminate="True"
+                                 Visibility="Collapsed" />
+            </StackPanel>
+
+            <TextBlock x:Name="TextBlock_Info"
+                       Margin="0,20,0,0"
+                       HorizontalAlignment="Left"
+                       Foreground="#F3F3F3"
+                       TextWrapping="Wrap" />
+
+
+
+        </StackPanel>
+
+    </Grid>
+</Page>
